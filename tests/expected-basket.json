@@ -1,0 +1,771 @@
+[
+ {
+  "name": "sample_book",
+  "book": [
+   {
+    "item": "أرز",
+    "shop": "سوق الخضار",
+    "unit": "kg",
+    "price": "37.00"
+   },
+   {
+    "item": "أرز",
+    "shop": "كارفور",
+    "unit": "kg",
+    "price": "42.00"
+   },
+   {
+    "item": "سكر",
+    "shop": "كارفور",
+    "unit": "kg",
+    "price": "35.00"
+   },
+   {
+    "item": "سكر",
+    "shop": "بقالة الحاج سيد",
+    "unit": "kg",
+    "price": "34.00"
+   },
+   {
+    "item": "زيت",
+    "shop": "كارفور",
+    "unit": "L",
+    "price": "98.00"
+   },
+   {
+    "item": "زيت",
+    "shop": "بقالة الحاج سيد",
+    "unit": "L",
+    "price": "99.50"
+   },
+   {
+    "item": "شاي",
+    "shop": "كارفور",
+    "unit": "pack",
+    "price": "62.00"
+   },
+   {
+    "item": "شاي",
+    "shop": "بقالة الحاج سيد",
+    "unit": "pack",
+    "price": "64.00"
+   }
+  ],
+  "basket": [
+   {
+    "item": "أرز",
+    "quantity": "2",
+    "unit": "kg"
+   },
+   {
+    "item": "سكر",
+    "quantity": "1",
+    "unit": "kg"
+   },
+   {
+    "item": "زيت",
+    "quantity": "1",
+    "unit": "L"
+   },
+   {
+    "item": "شاي",
+    "quantity": "1",
+    "unit": "pack"
+   }
+  ],
+  "max_shops": 2,
+  "expect": {
+   "cheapest_by_item": [
+    {
+     "item": "أرز",
+     "unit": "kg",
+     "shop": "سوق الخضار",
+     "unit_price": "37.00",
+     "tied_with": []
+    },
+    {
+     "item": "زيت",
+     "unit": "L",
+     "shop": "كارفور",
+     "unit_price": "98.00",
+     "tied_with": []
+    },
+    {
+     "item": "سكر",
+     "unit": "kg",
+     "shop": "بقالة الحاج سيد",
+     "unit_price": "34.00",
+     "tied_with": []
+    },
+    {
+     "item": "شاي",
+     "unit": "pack",
+     "shop": "كارفور",
+     "unit_price": "62.00",
+     "tied_with": []
+    }
+   ],
+   "shops": [
+    {
+     "shop": "بقالة الحاج سيد",
+     "complete": false,
+     "total": "197.50",
+     "missing": [
+      "أرز"
+     ],
+     "incompatible": []
+    },
+    {
+     "shop": "سوق الخضار",
+     "complete": false,
+     "total": "74.00",
+     "missing": [
+      "سكر",
+      "زيت",
+      "شاي"
+     ],
+     "incompatible": []
+    },
+    {
+     "shop": "كارفور",
+     "complete": true,
+     "total": "279.00",
+     "missing": [],
+     "incompatible": []
+    }
+   ],
+   "cheapest": "كارفور",
+   "cheapest_total": "279.00",
+   "split": {
+    "error": null,
+    "shops": [
+     "سوق الخضار",
+     "كارفور"
+    ],
+    "total": "269.00",
+    "saving": "10.00",
+    "assignments": [
+     {
+      "item": "أرز",
+      "quantity": "2",
+      "unit": "kg",
+      "shop": "سوق الخضار",
+      "line_total": "74.00"
+     },
+     {
+      "item": "سكر",
+      "quantity": "1",
+      "unit": "kg",
+      "shop": "كارفور",
+      "line_total": "35.00"
+     },
+     {
+      "item": "زيت",
+      "quantity": "1",
+      "unit": "L",
+      "shop": "كارفور",
+      "line_total": "98.00"
+     },
+     {
+      "item": "شاي",
+      "quantity": "1",
+      "unit": "pack",
+      "shop": "كارفور",
+      "line_total": "62.00"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "tie_on_price",
+  "book": [
+   {
+    "item": "لبن",
+    "shop": "بقالة أ",
+    "unit": "L",
+    "price": "31.00"
+   },
+   {
+    "item": "لبن",
+    "shop": "بقالة ب",
+    "unit": "L",
+    "price": "31.00"
+   },
+   {
+    "item": "لبن",
+    "shop": "بقالة ج",
+    "unit": "L",
+    "price": "33.25"
+   }
+  ],
+  "basket": [
+   {
+    "item": "لبن",
+    "quantity": "3",
+    "unit": "L"
+   }
+  ],
+  "max_shops": 2,
+  "expect": {
+   "cheapest_by_item": [
+    {
+     "item": "لبن",
+     "unit": "L",
+     "shop": "بقالة أ",
+     "unit_price": "31.00",
+     "tied_with": [
+      "بقالة ب"
+     ]
+    }
+   ],
+   "shops": [
+    {
+     "shop": "بقالة أ",
+     "complete": true,
+     "total": "93.00",
+     "missing": [],
+     "incompatible": []
+    },
+    {
+     "shop": "بقالة ب",
+     "complete": true,
+     "total": "93.00",
+     "missing": [],
+     "incompatible": []
+    },
+    {
+     "shop": "بقالة ج",
+     "complete": true,
+     "total": "99.75",
+     "missing": [],
+     "incompatible": []
+    }
+   ],
+   "cheapest": "بقالة أ",
+   "cheapest_total": "93.00",
+   "split": {
+    "error": null,
+    "shops": [
+     "بقالة أ"
+    ],
+    "total": "93.00",
+    "saving": "0.00",
+    "assignments": [
+     {
+      "item": "لبن",
+      "quantity": "3",
+      "unit": "L",
+      "shop": "بقالة أ",
+      "line_total": "93.00"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "incompatible_unit",
+  "book": [
+   {
+    "item": "عدس",
+    "shop": "سوق الخضار",
+    "unit": "kg",
+    "price": "52.00"
+   },
+   {
+    "item": "عدس",
+    "shop": "كارفور",
+    "unit": "500g",
+    "price": "28.00"
+   },
+   {
+    "item": "أرز",
+    "shop": "كارفور",
+    "unit": "kg",
+    "price": "42.00"
+   }
+  ],
+  "basket": [
+   {
+    "item": "عدس",
+    "quantity": "1",
+    "unit": "kg"
+   },
+   {
+    "item": "أرز",
+    "quantity": "1",
+    "unit": "kg"
+   }
+  ],
+  "max_shops": 3,
+  "expect": {
+   "cheapest_by_item": [
+    {
+     "item": "أرز",
+     "unit": "kg",
+     "shop": "كارفور",
+     "unit_price": "42.00",
+     "tied_with": []
+    },
+    {
+     "item": "عدس",
+     "unit": "500g",
+     "shop": "كارفور",
+     "unit_price": "28.00",
+     "tied_with": []
+    },
+    {
+     "item": "عدس",
+     "unit": "kg",
+     "shop": "سوق الخضار",
+     "unit_price": "52.00",
+     "tied_with": []
+    }
+   ],
+   "shops": [
+    {
+     "shop": "سوق الخضار",
+     "complete": false,
+     "total": "52.00",
+     "missing": [
+      "أرز"
+     ],
+     "incompatible": []
+    },
+    {
+     "shop": "كارفور",
+     "complete": false,
+     "total": "42.00",
+     "missing": [],
+     "incompatible": [
+      "عدس"
+     ]
+    }
+   ],
+   "cheapest": null,
+   "cheapest_total": null,
+   "split": {
+    "error": null,
+    "shops": [
+     "سوق الخضار",
+     "كارفور"
+    ],
+    "total": "94.00",
+    "saving": null,
+    "assignments": [
+     {
+      "item": "عدس",
+      "quantity": "1",
+      "unit": "kg",
+      "shop": "سوق الخضار",
+      "line_total": "52.00"
+     },
+     {
+      "item": "أرز",
+      "quantity": "1",
+      "unit": "kg",
+      "shop": "كارفور",
+      "line_total": "42.00"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "three_shops_win",
+  "book": [
+   {
+    "item": "أرز",
+    "shop": "أ",
+    "unit": "kg",
+    "price": "37.00"
+   },
+   {
+    "item": "أرز",
+    "shop": "ب",
+    "unit": "kg",
+    "price": "40.00"
+   },
+   {
+    "item": "أرز",
+    "shop": "ج",
+    "unit": "kg",
+    "price": "41.00"
+   },
+   {
+    "item": "سكر",
+    "shop": "أ",
+    "unit": "kg",
+    "price": "36.00"
+   },
+   {
+    "item": "سكر",
+    "shop": "ب",
+    "unit": "kg",
+    "price": "34.00"
+   },
+   {
+    "item": "سكر",
+    "shop": "ج",
+    "unit": "kg",
+    "price": "35.50"
+   },
+   {
+    "item": "شاي",
+    "shop": "أ",
+    "unit": "pack",
+    "price": "63.00"
+   },
+   {
+    "item": "شاي",
+    "shop": "ب",
+    "unit": "pack",
+    "price": "62.50"
+   },
+   {
+    "item": "شاي",
+    "shop": "ج",
+    "unit": "pack",
+    "price": "61.00"
+   }
+  ],
+  "basket": [
+   {
+    "item": "أرز",
+    "quantity": "1",
+    "unit": "kg"
+   },
+   {
+    "item": "سكر",
+    "quantity": "1",
+    "unit": "kg"
+   },
+   {
+    "item": "شاي",
+    "quantity": "1",
+    "unit": "pack"
+   }
+  ],
+  "max_shops": 3,
+  "expect": {
+   "cheapest_by_item": [
+    {
+     "item": "أرز",
+     "unit": "kg",
+     "shop": "أ",
+     "unit_price": "37.00",
+     "tied_with": []
+    },
+    {
+     "item": "سكر",
+     "unit": "kg",
+     "shop": "ب",
+     "unit_price": "34.00",
+     "tied_with": []
+    },
+    {
+     "item": "شاي",
+     "unit": "pack",
+     "shop": "ج",
+     "unit_price": "61.00",
+     "tied_with": []
+    }
+   ],
+   "shops": [
+    {
+     "shop": "أ",
+     "complete": true,
+     "total": "136.00",
+     "missing": [],
+     "incompatible": []
+    },
+    {
+     "shop": "ب",
+     "complete": true,
+     "total": "136.50",
+     "missing": [],
+     "incompatible": []
+    },
+    {
+     "shop": "ج",
+     "complete": true,
+     "total": "137.50",
+     "missing": [],
+     "incompatible": []
+    }
+   ],
+   "cheapest": "أ",
+   "cheapest_total": "136.00",
+   "split": {
+    "error": null,
+    "shops": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "total": "132.00",
+    "saving": "4.00",
+    "assignments": [
+     {
+      "item": "أرز",
+      "quantity": "1",
+      "unit": "kg",
+      "shop": "أ",
+      "line_total": "37.00"
+     },
+     {
+      "item": "سكر",
+      "quantity": "1",
+      "unit": "kg",
+      "shop": "ب",
+      "line_total": "34.00"
+     },
+     {
+      "item": "شاي",
+      "quantity": "1",
+      "unit": "pack",
+      "shop": "ج",
+      "line_total": "61.00"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "mixed_units_same_item",
+  "book": [
+   {
+    "item": "عدس",
+    "shop": "سوق الخضار",
+    "unit": "kg",
+    "price": "52.00"
+   },
+   {
+    "item": "عدس",
+    "shop": "كارفور",
+    "unit": "500g",
+    "price": "28.00"
+   },
+   {
+    "item": "أرز",
+    "shop": "كارفور",
+    "unit": "KG",
+    "price": "42.00"
+   },
+   {
+    "item": "أرز",
+    "shop": "سوق الخضار",
+    "unit": "kg",
+    "price": "37.00"
+   }
+  ],
+  "basket": [
+   {
+    "item": "عدس",
+    "quantity": "1",
+    "unit": "kg"
+   },
+   {
+    "item": "أرز",
+    "quantity": "1",
+    "unit": "kg"
+   }
+  ],
+  "max_shops": 2,
+  "expect": {
+   "cheapest_by_item": [
+    {
+     "item": "أرز",
+     "unit": "kg",
+     "shop": "سوق الخضار",
+     "unit_price": "37.00",
+     "tied_with": []
+    },
+    {
+     "item": "عدس",
+     "unit": "500g",
+     "shop": "كارفور",
+     "unit_price": "28.00",
+     "tied_with": []
+    },
+    {
+     "item": "عدس",
+     "unit": "kg",
+     "shop": "سوق الخضار",
+     "unit_price": "52.00",
+     "tied_with": []
+    }
+   ],
+   "shops": [
+    {
+     "shop": "سوق الخضار",
+     "complete": true,
+     "total": "89.00",
+     "missing": [],
+     "incompatible": []
+    },
+    {
+     "shop": "كارفور",
+     "complete": false,
+     "total": "42.00",
+     "missing": [],
+     "incompatible": [
+      "عدس"
+     ]
+    }
+   ],
+   "cheapest": "سوق الخضار",
+   "cheapest_total": "89.00",
+   "split": {
+    "error": null,
+    "shops": [
+     "سوق الخضار"
+    ],
+    "total": "89.00",
+    "saving": "0.00",
+    "assignments": [
+     {
+      "item": "عدس",
+      "quantity": "1",
+      "unit": "kg",
+      "shop": "سوق الخضار",
+      "line_total": "52.00"
+     },
+     {
+      "item": "أرز",
+      "quantity": "1",
+      "unit": "kg",
+      "shop": "سوق الخضار",
+      "line_total": "37.00"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "empty_basket",
+  "book": [
+   {
+    "item": "أرز",
+    "shop": "كارفور",
+    "unit": "kg",
+    "price": "42.00"
+   },
+   {
+    "item": "أرز",
+    "shop": "سوق الخضار",
+    "unit": "kg",
+    "price": "37.00"
+   }
+  ],
+  "basket": [],
+  "max_shops": 2,
+  "expect": {
+   "cheapest_by_item": [
+    {
+     "item": "أرز",
+     "unit": "kg",
+     "shop": "سوق الخضار",
+     "unit_price": "37.00",
+     "tied_with": []
+    }
+   ],
+   "shops": [
+    {
+     "shop": "سوق الخضار",
+     "complete": true,
+     "total": "0.00",
+     "missing": [],
+     "incompatible": []
+    },
+    {
+     "shop": "كارفور",
+     "complete": true,
+     "total": "0.00",
+     "missing": [],
+     "incompatible": []
+    }
+   ],
+   "cheapest": null,
+   "cheapest_total": null,
+   "split": {
+    "error": null,
+    "shops": [],
+    "total": "0.00",
+    "saving": null,
+    "assignments": []
+   }
+  }
+ },
+ {
+  "name": "awkward_quantities",
+  "book": [
+   {
+    "item": "لحم",
+    "shop": "جزار",
+    "unit": "kg",
+    "price": "399.99"
+   },
+   {
+    "item": "لحم",
+    "shop": "سوق",
+    "unit": "kg",
+    "price": "410.05"
+   }
+  ],
+  "basket": [
+   {
+    "item": "لحم",
+    "quantity": "1.5",
+    "unit": "kg"
+   }
+  ],
+  "max_shops": 2,
+  "expect": {
+   "cheapest_by_item": [
+    {
+     "item": "لحم",
+     "unit": "kg",
+     "shop": "جزار",
+     "unit_price": "399.99",
+     "tied_with": []
+    }
+   ],
+   "shops": [
+    {
+     "shop": "جزار",
+     "complete": true,
+     "total": "599.99",
+     "missing": [],
+     "incompatible": []
+    },
+    {
+     "shop": "سوق",
+     "complete": true,
+     "total": "615.08",
+     "missing": [],
+     "incompatible": []
+    }
+   ],
+   "cheapest": "جزار",
+   "cheapest_total": "599.99",
+   "split": {
+    "error": null,
+    "shops": [
+     "جزار"
+    ],
+    "total": "599.99",
+    "saving": "0.00",
+    "assignments": [
+     {
+      "item": "لحم",
+      "quantity": "1.5",
+      "unit": "kg",
+      "shop": "جزار",
+      "line_total": "599.99"
+     }
+    ]
+   }
+  }
+ }
+]
