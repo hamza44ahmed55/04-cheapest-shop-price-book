@@ -71,6 +71,8 @@ that copy ever drifts from `data/example-prices.json`.
 The page prices that bundled example only: it has no way to load your own file, so for your own
 prices use the command line.
 
+Live: <https://hamza44ahmed55.github.io/04-cheapest-shop-price-book/>
+
 ## Tests
 
 ```bash
