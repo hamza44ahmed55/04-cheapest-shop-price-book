@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر أسعار السوق</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: #f4f5f7; color: #14181f;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    font-size: 16px; line-height: 1.5; overflow-x: hidden;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 16px 14px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  h1 { font-size: 1.3rem; margin: 0; }
+  .sub { color: #5b6472; font-size: .9rem; margin: 0 0 14px; }
+  button, input, select { font: inherit; color: inherit; }
+  .lang-btn { border: 1px solid #d3d8de; background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; flex-shrink: 0; }
+  .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .card h2 { font-size: .95rem; margin: 0 0 10px; color: #3d4552; font-weight: 600; }
+  .line { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #eef0f3; min-width: 0; }
+  .line:last-of-type { border-bottom: none; }
+  .line .name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .line .unit { color: #6b7280; font-size: .85rem; flex-shrink: 0; }
+  .qty { width: 68px; flex-shrink: 0; padding: 7px 8px; border: 1px solid #d3d8de; border-radius: 9px; text-align: center; direction: ltr; }
+  .del { border: none; background: #fde8e8; color: #b42318; border-radius: 9px; width: 34px; height: 34px; cursor: pointer; flex-shrink: 0; font-size: 1rem; line-height: 1; }
+  .add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 10px; }
+  .add #item-select { grid-column: 1 / -1; }
+  .add select, .add input { padding: 9px 10px; border: 1px solid #d3d8de; border-radius: 10px; min-width: 0; background: #fff; }
+  .add .note { grid-column: 1 / -1; margin: 0; color: #b42318; font-size: .85rem; min-height: 0; }
+  .add .note:empty { display: none; }
+  .add input { direction: ltr; text-align: center; }
+  .add button { border: none; background: #1f6feb; color: #fff; border-radius: 10px; padding: 0 14px; cursor: pointer; }
+  .shop { padding: 9px 0; border-bottom: 1px solid #eef0f3; }
+  .shop:last-child { border-bottom: none; }
+  .shop-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .shop-top .shop-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .amount { font-variant-numeric: tabular-nums; flex-shrink: 0; white-space: nowrap; }
+  .status { font-size: .85rem; color: #6b7280; margin-top: 2px; }
+  .status.warn { color: #b54708; }
+  .shop.best { background: #eff8f1; border-radius: 10px; padding: 9px 10px; margin: 4px -4px; }
+  .shop.best .shop-name::after { content: " ✓"; color: #15803d; }
+  .answer { margin-top: 4px; }
+  .big { font-size: 1.05rem; font-weight: 600; }
+  .save { color: #15803d; font-size: .9rem; margin-top: 2px; }
+  .answer .none { color: #b54708; font-size: .9rem; }
+  .seg { display: flex; gap: 6px; margin-bottom: 10px; }
+  .seg button { flex: 1; border: 1px solid #d3d8de; background: #fff; border-radius: 9px; padding: 7px 0; cursor: pointer; font-size: .9rem; }
+  .seg button[aria-pressed="true"] { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  .group { margin-bottom: 10px; }
+  .group:last-child { margin-bottom: 0; }
+  .group h3 { font-size: .9rem; margin: 0 0 4px; color: #1f6feb; }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group li { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; color: #3d4552; padding: 2px 0; }
+  .error { color: #b42318; font-size: .9rem; }
+  .foot { color: #6b7280; font-size: .78rem; text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">دفتر أسعار السوق</h1>
+    <button class="lang-btn" id="lang-btn" type="button">EN</button>
+  </header>
+  <p class="sub" id="subtitle"></p>
+
+  <section class="card">
+    <h2 id="basket-heading"></h2>
+    <div id="basket"></div>
+    <div class="add">
+      <select id="item-select" aria-label="item"></select>
+      <input id="qty-input" type="text" inputmode="decimal" value="1" aria-label="quantity">
+      <select id="unit-select" aria-label="unit"></select>
+      <button id="add-btn" type="button"></button>
+      <p class="note" id="add-note"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="compare-heading"></h2>
+    <div id="shops"></div>
+    <div class="answer" id="answer"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="split-heading"></h2>
+    <div class="seg" id="seg"></div>
+    <div id="split"></div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</main>
+<script src="pricebook.js"></script>
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
