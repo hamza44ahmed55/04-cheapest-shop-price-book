@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "lines": [
+    {"item": "أرز", "quantity": "2", "unit": "kg"},
+    {"item": "سكر", "quantity": "1", "unit": "kg"},
+    {"item": "زيت", "quantity": "1", "unit": "L"},
+    {"item": "عدس", "quantity": "0.5", "unit": "kg"},
+    {"item": "شاي", "quantity": "1", "unit": "pack"},
+    {"item": "لبن", "quantity": "1", "unit": "L"}
+  ]
+}
